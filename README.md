@@ -1,6 +1,6 @@
 # Instance-Referenced Matching for Candidate-Aware Text-to-Image Person Retrieval
 
-Public utilities for SRCF-Net. This release includes scripts for preparing query and gallery manifests and evaluating exported rankings.
+Data preparation and evaluation utilities for SRCF-Net.
 
 ## Usage
 
