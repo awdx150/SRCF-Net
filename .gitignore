@@ -1,0 +1,10 @@
+/*
+!/.gitignore
+!/README.md
+!/docs/
+!/tools/
+/docs/*
+!/docs/evaluation.md
+/tools/*
+!/tools/audit_splits.py
+!/tools/evaluate_rankings.py
