@@ -1,6 +1,6 @@
 # Instance-Referenced Matching for Candidate-Aware Text-to-Image Person Retrieval
 
-Public utilities for SRCF-Net. This release includes tools for checking benchmark annotations and computing retrieval metrics from exported rankings.
+Public utilities for SRCF-Net. This release includes scripts for preparing query and gallery manifests and evaluating exported rankings.
 
 ## Usage
 
@@ -14,7 +14,7 @@ Python 3.9 or later. The tools use the Python standard library.
 - [ICFG-PEDES](https://github.com/zifyloo/SSAN)
 - [RSTPReid](https://github.com/NjtechCVLab/RSTPReid-Dataset)
 
-Use the annotation JSON from the corresponding dataset release. The expected annotation filenames are shown below. The annotation checker reads the JSON directly and does not need the image files.
+Use the annotation JSON from the corresponding dataset release. The expected annotation filenames are shown below. The preparation script reads the annotation JSON directly.
 
 ```text
 datasets/
@@ -23,11 +23,20 @@ datasets/
 └── RSTPReid/data_captions.json
 ```
 
-### Evaluation Tools
+### Data Preparation
+
+Export one gallery entry per image and one query entry per caption. Set `--subset` to the label in the annotation file for the records you want to export.
 
 ```sh
-python tools/audit_splits.py --dataset CUHK-PEDES datasets/CUHK-PEDES/reid_raw.json
-python tools/evaluate_rankings.py rankings.jsonl
+python prepare_data.py datasets/CUHK-PEDES/reid_raw.json --subset test > manifest.json
 ```
 
-The first command summarizes dataset annotations. The second reports Rank-1, Rank-5, Rank-10, mAP, and mINP from complete gallery rankings. See the [input formats and metric definitions](docs/evaluation.md).
+### Evaluation
+
+Compute Rank-1, Rank-5, Rank-10, mAP, and mINP from the rankings exported by your retrieval system.
+
+```sh
+python evaluate.py rankings.jsonl
+```
+
+See the [input and output formats](docs/evaluation.md).

@@ -1,14 +1,8 @@
-# Evaluation utilities
+# Data preparation and evaluation
 
-## Annotation audit
+## Query and gallery manifest
 
-Pass a JSON array of annotation records. Supply `split`, `file_path` (or `img_path`), `id` (or `pid`), and `captions` in each record. The script counts unique image paths per split and flags identities appearing in multiple splits.
-
-```json
-[
-  {"split": "val", "file_path": "images/example.jpg", "id": 1, "captions": ["An example caption."]}
-]
-```
+Pass a JSON array of annotation records to `prepare_data.py`. Each record uses `file_path` (or `img_path`) for the image path, `id` (or `pid`) for the identity, and `captions` for the caption strings. The script writes a JSON object with a `gallery` array of image paths and identities and a `queries` array of captions with their source image paths and identities. It preserves the annotation order.
 
 ## Retrieval metrics
 
