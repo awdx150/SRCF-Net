@@ -1,13 +1,5 @@
 # Evaluation utilities
 
-## Benchmark splits
-
-| Benchmark | Checkpoint selection | Final evaluation |
-| --- | --- | --- |
-| CUHK-PEDES | `val` | `test` |
-| ICFG-PEDES | `test` (standard evaluation split) | `test` |
-| RSTPReid | `val` | `test` |
-
 ## Annotation audit
 
 Pass a JSON array of annotation records. Supply `split`, `file_path` (or `img_path`), `id` (or `pid`), and `captions` in each record. The script counts unique image paths per split and flags identities appearing in multiple splits.

@@ -1,24 +1,33 @@
-# SRCF-Net
+# Instance-Referenced Matching for Candidate-Aware Text-to-Image Person Retrieval
 
-Research utilities for SRCF-Net, a text-based person retrieval method that uses instance-specific references and candidate-dependent evidence to refine a shortlist.
+Public utilities for SRCF-Net. This release includes tools for checking benchmark annotations and computing retrieval metrics from exported rankings.
 
-## Release contents
+## Usage
 
-This release provides standalone utilities for inspecting benchmark annotations and calculating retrieval metrics from exported rankings. The scripts run with Python 3.9+ and use only the standard library. Model, training, reranking implementation, weights, and benchmark files are outside the scope of this release.
+### Requirements
 
-| Path | Purpose |
-| --- | --- |
-| `tools/audit_splits.py` | Count images, captions, and identities by split and check for identity overlap. |
-| `tools/evaluate_rankings.py` | Compute Rank-1, Rank-5, Rank-10, mAP, and mINP from complete rankings. |
-| `docs/evaluation.md` | Input formats, split conventions, and metric definitions. |
+Python 3.9 or later. The tools use the Python standard library.
 
-## Quick start
+### Prepare Datasets
 
-Obtain CUHK-PEDES, ICFG-PEDES, or RSTPReid through their respective benchmark releases. Use the benchmark's annotation file for the first command and supply your own exported rankings for the second.
+- [CUHK-PEDES](https://github.com/ShuangLI59/Person-Search-with-Natural-Language-Description#data-preparation)
+- [ICFG-PEDES](https://github.com/zifyloo/SSAN)
+- [RSTPReid](https://github.com/NjtechCVLab/RSTPReid-Dataset)
+
+Use the annotation JSON from the corresponding dataset release. The expected annotation filenames are shown below. The annotation checker reads the JSON directly and does not need the image files.
+
+```text
+datasets/
+├── CUHK-PEDES/reid_raw.json
+├── ICFG-PEDES/ICFG_PEDES.json
+└── RSTPReid/data_captions.json
+```
+
+### Evaluation Tools
 
 ```sh
-python tools/audit_splits.py --dataset CUHK-PEDES annotations.json
+python tools/audit_splits.py --dataset CUHK-PEDES datasets/CUHK-PEDES/reid_raw.json
 python tools/evaluate_rankings.py rankings.jsonl
 ```
 
-See the [evaluation guide](docs/evaluation.md) for supported schemas and split selection.
+The first command summarizes dataset annotations. The second reports Rank-1, Rank-5, Rank-10, mAP, and mINP from complete gallery rankings. See the [input formats and metric definitions](docs/evaluation.md).
